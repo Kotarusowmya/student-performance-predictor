@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student History</title>
+    <style>
+        body {
+            font-family: Segoe UI;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: white;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+        }
+        th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>History of {{ student_name }}</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Class</th>
+        <th>Attendance</th>
+        <th>Study Hours</th>
+        <th>Internal Marks</th>
+        <th>Score</th>
+        <th>Performance</th>
+    </tr>
+
+    {% for r in rows %}
+    <tr>
+        <td>{{ r[0] }}</td>
+        <td>{{ r[2] }}</td>
+        <td>{{ r[3] }}</td>
+        <td>{{ r[4] }}</td>
+        <td>{{ r[5] }}</td>
+        <td>{{ r[6] }}</td>
+        <td>{{ r[7] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/admin">⬅ Back to Admin</a>
+
+</div>
+</body>
+</html>

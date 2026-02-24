@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 500px;
+            margin: 70px auto;
+            padding: 35px;
+            background: #f9f9ff;
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c2c54;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            color: #2c3e50;
+            margin-top: 30px;
+            margin-bottom: 12px;
+        }
+
+        .center-block {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .center-block p {
+            font-size: 14.5px;
+            color: #333;
+            margin: 6px 0;
+        }
+
+        .error {
+            color: #c0392b;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+            font-size: 13px;
+            margin-left: 6px;
+        }
+
+        .high { background-color: #2ecc71; }
+        .medium { background-color: #f1c40f; color: #000; }
+        .low { background-color: #e74c3c; }
+
+        .text-line {
+            font-size: 14.5px;
+            color: #333;
+            margin: 6px 0;
+            padding-left: 4px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #185a9d;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+{% if error %}
+    <h2>Error</h2>
+    <p class="error">{{ error }}</p>
+    <a class="back" href="/">Go Back</a>
+
+{% elif score is not none %}
+    <h2>Prediction Result</h2>
+
+    <!-- CENTERED TOP DETAILS -->
+    <div class="center-block">
+        <p><b>Student Name:</b> {{ student_name }}</p>
+        <p><b>Education Level:</b> {{ education_level }}</p>
+        <p><b>Program:</b> {{ program }}</p>
+        <p><b>Course:</b> {{ course }}</p>
+        <p><b>Predicted Score:</b> {{ score }}</p>
+        <p>
+            <b>Performance:</b>
+            {% if performance == "High" %}
+                <span class="badge high">High</span>
+            {% elif performance == "Medium" %}
+                <span class="badge medium">Medium</span>
+            {% else %}
+                <span class="badge low">Low</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <!-- ANALYSIS -->
+    <h3>Prediction Analysis</h3>
+    {% for e in explanation %}
+        <div class="text-line">{{ e }}</div>
+    {% endfor %}
+
+    <!-- RECOMMENDATIONS -->
+    <h3>Improvement Recommendations</h3>
+    {% for s in suggestions %}
+        <div class="text-line">{{ s }}</div>
+    {% endfor %}
+
+    <a class="back" href="/">Predict Again</a>
+
+{% else %}
+    <p>No result available.</p>
+    <a class="back" href="/">Go Back</a>
+{% endif %}
+
+</div>
+</body>
+</html>
